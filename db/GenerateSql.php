@@ -395,6 +395,70 @@ abstract class GenerateSql extends Assembly implements interfaceDB{
             return false;
         }
     }
+
+    /**
+     * Добавляет новую запись или обновляет существующую.
+     *
+     * Формирует SQL-запрос INSERT ... ON DUPLICATE KEY UPDATE
+     * через ModelInsert::builderInsertOrUpdate().
+     *
+     * Если запись с указанным уникальным/первичным ключом уже существует,
+     * значения остальных полей будут обновлены.
+     *
+     * Если параметр $table не указан, используется таблица,
+     * возвращаемая методом init().
+     *
+     * Пример:
+     *
+     * $model->insertOrUpdate([
+     *     'id' => 123,
+     *     'username' => 'test',
+     *     'first_name' => 'Иван'
+     * ]);
+     *
+     * @param array       $param Ассоциативный массив данных:
+     *                           ['column' => 'value'].
+     *                           Первый ключ используется как ключ
+     *                           для определения существующей записи.
+     *
+     * @param string|null $table Имя таблицы. Если не указано,
+     *                           используется результат метода init().
+     *
+     * @return bool
+     *         true  — запись успешно добавлена или обновлена;
+     *         false — произошла ошибка PDO.
+     */
+    public function insertOrUpdate(array $param, ?string $table = null): bool
+    {
+        $insert = new ModelInsert();
+
+        $table = empty($table)
+            ? $this->init()
+            : $table;
+
+        $insert->builderInsertOrUpdate($table, $param);
+
+        try {
+            $prepare = DB::connect()->prepare(self::getAssembly());
+            $prepare->execute($insert->par);
+
+            $prepare = null;
+
+            if (
+                isset(DB::$config_db[DB::$connect_type_db]) &&
+                DB::$config_db[DB::$connect_type_db] === 'sqlite'
+            ) {
+                $this->LastId($table);
+            }
+
+            return true;
+
+        } catch (\PDOException $ex) {
+            echo $ex;
+
+            return false;
+        }
+    }
 }
 
 /**

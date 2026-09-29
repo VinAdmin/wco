@@ -66,4 +66,43 @@ class ModelInsert extends Assembly{
         
         self::setAssembly($sql); //Задаем строку
     }
+    
+    
+    /**
+     * Формирует SQL-запрос для добавления или обновления записи.
+     * 
+     * Метод строит запрос INSERT ... ON DUPLICATE KEY UPDATE.
+     * Первый ключ массива $columns считается первичным ключом и
+     * исключается из списка обновляемых полей.
+     * 
+     * @param string $table
+     * @param array $columns
+     * @return void
+     */
+    public function builderInsertOrUpdate(string $table, array $columns): void
+    {
+        $columnNames = array_keys($columns);
+        // INSERT
+        $strInsert = implode(', ', $columnNames);
+        // VALUES (:id, :username, ...)
+        $strValues = ':' . implode(', :', $columnNames);
+        // Первый столбец считаем PRIMARY KEY и не обновляем
+        $updateColumns = array_slice($columnNames, 1);
+        
+        $updateBind = [];
+        
+        foreach ($updateColumns as $column) {
+            $updateBind[] = "{$column} = VALUES({$column})";
+        }
+        
+        $update = implode(', ', $updateBind);
+
+        $sql = "INSERT INTO {$table} ({$strInsert})
+                VALUES ({$strValues})
+                ON DUPLICATE KEY UPDATE {$update};";
+
+        $this->arrayParams($columns);
+
+        self::setAssembly($sql);
+    }
 }
