@@ -51,42 +51,54 @@ class Grid extends Table{
      * @param string $model Модель формирования запроса.
      */
     public function FromTable($count, ModelSelect $model) {
+        $params = [];
         if(is_array(self::$_column)){
+            $i = 0;
             foreach (self::$_column as $key => $filt){
                 $search = str_replace(['+'], [''],
                     strip_tags(filter_input(INPUT_GET, $this->FixForm($key))));
                 if(!empty($search)){
-                    $where[] = " ". strip_tags($key) . " LIKE '%" . $search . "%'";
+                    // Значение фильтра передаём через bind-параметр PDO,
+                    // а не конкатенацией в SQL, чтобы исключить SQL-инъекцию.
+                    $placeholder = ':grid_filter_'.$i++;
+                    $where[] = " ". strip_tags($key) . " LIKE " . $placeholder;
+                    $params[$placeholder] = '%'.$search.'%';
                 }
             }
-            
+
             if(isset($where)){
                 $str_where = implode(' AND ', $where);
                 $model->where($str_where);
             }
         }
-        
+
         $this->Inquiries = new Inquiries($model);
         $this->Inquiries->offset = $this->offset;
-        
-        
+
+
         $this->Inquiries->setSort($this->getCol, $this->getSort);
-        
+
         $this->count = $count;
         if(DB::$config_db['default']['db'] == 'postgresql'){
             $start = $this->paginations->Start($this->count,$this->rows);
-            
+
+            // $params с значениями фильтров уходит в FatchTable() -> fetchAll(),
+            // где PDO биндит их через execute($params).
             $this->render_table = $this->Inquiries->FatchTable(
                 $this->rows,
-                $start
+                $start,
+                $params
             );
         }else{
+            // $params с значениями фильтров уходит в FatchTable() -> fetchAll(),
+            // где PDO биндит их через execute($params).
             $this->render_table = $this->Inquiries->FatchTable(
                 $this->paginations->Start($this->count,$this->rows),
-                $this->rows
+                $this->rows,
+                $params
             );
         }
-        
+
         $this->paginations->num = $this->rows;
     }
     
