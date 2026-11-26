@@ -48,6 +48,10 @@ class Grid extends Table{
     
     /**
      * Выборка записей из таблицы.
+     *
+     * Вызывать после setColumn(): сортировка из GET-параметра col
+     * применяется, только если столбец объявлен через setColumn().
+     *
      * @param string $count Записей в таблице
      * @param string $model Модель формирования запроса.
      */
@@ -149,6 +153,15 @@ class Grid extends Table{
         return $this->render_table;
     }
     
+    /**
+     * Задаёт сортировку из кода.
+     *
+     * В отличие от GET-параметра col, столбец не проверяется по списку
+     * setColumn(), поэтому не передавайте сюда данные пользователя.
+     *
+     * @param string $column  Столбец сортировки (например, 't1.id').
+     * @param string $sorting Направление: ASC или DESC.
+     */
     public function setSort($column, $sorting) {
         $this->getCol = $column;
         $this->getSort = $sorting;
