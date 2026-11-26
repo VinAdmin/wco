@@ -24,6 +24,7 @@ class Grid extends Table{
     private $Inquiries = null;
     private $getCol;
     private $getSort;
+    private bool $sortFromRequest = true;
     public int $offset = 0;
     
     /**
@@ -76,6 +77,13 @@ class Grid extends Table{
         $this->Inquiries->offset = $this->offset;
 
 
+        // Колонка сортировки из GET попадает в ORDER BY как идентификатор,
+        // bind-параметром её не передать, поэтому пропускаем только колонки,
+        // объявленные через setColumn(). Иначе сортировку не применяем.
+        if($this->sortFromRequest && !in_array($this->getCol, $this->allowedSortColumns(), true)){
+            $this->getCol = null;
+            $this->getSort = null;
+        }
         $this->Inquiries->setSort($this->getCol, $this->getSort);
 
         $this->count = $count;
@@ -144,5 +152,21 @@ class Grid extends Table{
     public function setSort($column, $sorting) {
         $this->getCol = $column;
         $this->getSort = $sorting;
+        // Сортировку задал разработчик в коде, а не пользователь через URL.
+        $this->sortFromRequest = false;
+    }
+
+    /**
+     * Список колонок, по которым разрешена сортировка из URL.
+     * @return array
+     */
+    private function allowedSortColumns(): array {
+        $allowed = [];
+        if(is_array($this->columns)){
+            foreach ($this->columns as $column){
+                $allowed[] = $column['col'];
+            }
+        }
+        return $allowed;
     }
 }
