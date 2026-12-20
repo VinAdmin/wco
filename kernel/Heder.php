@@ -4,7 +4,7 @@
  *
  * @package    kernel
  * @author     Ольхин Виталий <volkhin@texnoblog.uz>
- * @copyright  (C) 2019
+ * @copyright  (C) 2019-2026
  */
 namespace wco\kernel;
 use app\Assets\AssetsCite;

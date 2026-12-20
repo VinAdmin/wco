@@ -4,7 +4,7 @@
  *
  * @package    Vadc
  * @author     Ольхин Виталий <volkhin@texnoblog.uz>
- * @copyright  (C) 2022
+ * @copyright  (C) 2022-2026
  * @link http://texnoblog.uz/
  */
 
