@@ -143,7 +143,7 @@ class Route
             // вызываем действие контроллера
             $controller->$action();
         }else{
-            include_once(dirname($this->docRoot).'/vendor/vinadmin/wco/default_page/nopage.php');
+            include_once(dirname($this->docRoot).'/vendor/vinadmin/wco/default_page/404.php');
             exit();
         }
     }
