@@ -141,6 +141,15 @@ class WCO
         return str_replace($arry1, $arry2, $url).$urlGen;
     }
     
+    /**
+     * Перенаправляет на указанный адрес и завершает выполнение скрипта.
+     *
+     * Отправляет HTTP-заголовок Location (по умолчанию статус 302) и вызывает exit().
+     * Метод нужно вызывать до вывода любого содержимого в браузер.
+     *
+     * @param string $url Относительный или абсолютный адрес перенаправления.
+     * @return void
+     */
     static public function Redirect($url) {
         header('Location: ' . $url);
         exit();
