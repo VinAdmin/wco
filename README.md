@@ -18,3 +18,6 @@ Attention! The project is under development.
 
 ### Формирование head (класс Heder)
 Класс `Heder` (`kernel/Heder.php`) формирует заголовок и meta-теги страницы. Подробная документация — в [docs/Heder.md](docs/Heder.md).
+
+### Ядро (класс WCO)
+Класс `WCO` (`kernel/WCO.php`) содержит методы ядра, включая перенаправление `WCO::Redirect()`. Подробная документация — в [docs/WCO.md](docs/WCO.md).
