@@ -49,6 +49,7 @@ class Heder
     public function Seo()
     {
         $httpDomain = WCO::$config['protocol'] . filter_input(INPUT_SERVER, 'SERVER_NAME') . filter_input(INPUT_SERVER, 'REQUEST_URI');
+        $httpDomain = htmlspecialchars($httpDomain, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
         $search = array("\r\n", "\r", "\n"); 
         $this->title = strip_tags(str_replace($search,'', WCO::safe_strip_tags($this->title)));
         $this->description = strip_tags(str_replace($search,'', WCO::safe_strip_tags($this->description)));

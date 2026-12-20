@@ -24,7 +24,7 @@
 
 Порядок формирования:
 
-1. `$httpDomain` — протокол + `SERVER_NAME` + `REQUEST_URI` из `WCO::$config` и `$_SERVER`.
+1. `$httpDomain` — протокол + `SERVER_NAME` + `REQUEST_URI` из `WCO::$config` и `$_SERVER`, экранированный через `htmlspecialchars(..., ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')` для безопасного вывода в атрибуты `href` и `content`.
 2. Очистка `$title`, `$description`, `$keywords` через `WCO::safe_strip_tags()`, `strip_tags()` и удаление переводов строк.
 3. `getTitle()` — `<title>` и meta-теги `description`/`keywords`.
 4. `<link rel="canonical">` на текущий адрес.
