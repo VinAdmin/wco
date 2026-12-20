@@ -39,6 +39,40 @@ if (!WCO::Login()) {
 WCO::Url('/?option=users&action=edit', ['id' => 5]); // /users/edit?id=5
 ```
 
+## Очистка значения: `safe_strip_tags()`
+
+Статический метод удаляет HTML-теги и приводит результат к строке:
+
+```php
+public static function safe_strip_tags($value, $allowed_tags = ''): string
+{
+    if ($value === null) {
+        return '';
+    }
+
+    return strip_tags((string)$value, $allowed_tags);
+}
+```
+
+| Параметр | Тип | Описание |
+|---|---|---|
+| `$value` | mixed | Очищаемое значение. `null` превращается в пустую строку. |
+| `$allowed_tags` | string | Теги, которые разрешено оставить (синтаксис `strip_tags()`). |
+
+**Возврат:** `string` — очищенная строка.
+
+Пример:
+
+```php
+WCO::safe_strip_tags('<b>Привет</b>');        // Привет
+WCO::safe_strip_tags('<b>Привет</b>', '<b>'); // <b>Привет</b>
+WCO::safe_strip_tags(null);                   // ''
+```
+
+Используется в ядре для очистки `$_SERVER`/GET-параметров (`DOCUMENT_ROOT`, `REQUEST_URI`, `col`, `sort`, `page`) и в `Heder::Seo()` для `$title`, `$description`, `$keywords`.
+
+> В `kernel/docroot.php` есть одноимённая глобальная функция с такой же логикой; в коде ядра используется статический метод `WCO::safe_strip_tags()`.
+
 ## Связанные методы
 
 | Метод | Описание |

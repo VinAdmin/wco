@@ -247,6 +247,15 @@ class WCO
         }
     }
     
+    /**
+     * Безопасно удаляет HTML-теги из значения.
+     *
+     * null превращается в пустую строку, остальные значения приводятся к string.
+     *
+     * @param mixed $value Очищаемое значение.
+     * @param string $allowed_tags Разрешённые теги в формате strip_tags().
+     * @return string Очищенная строка.
+     */
     public static function safe_strip_tags($value, $allowed_tags = ''): string
     {
         if ($value === null) {
