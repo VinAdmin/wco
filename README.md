@@ -15,3 +15,6 @@ Attention! The project is under development.
 
 ### Таблица записей (класс Grid)
 Класс `Grid` (`kernel/Grid/Grid.php`) выводит записи из таблицы БД в виде HTML-таблицы с сортировкой по столбцам, фильтрами и пагинацией. Подробная документация — в [docs/Grid.md](docs/Grid.md).
+
+### Формирование head (класс Heder)
+Класс `Heder` (`kernel/Heder.php`) формирует заголовок и meta-теги страницы. Подробная документация — в [docs/Heder.md](docs/Heder.md).
