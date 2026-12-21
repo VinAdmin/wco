@@ -180,7 +180,7 @@ class Route
         }else{ $controller = 'Site'; }
         
         //Если существует массив
-        if(isset($arr_uri[1][$key_action])){
+        if($key_action !== null && isset($arr_uri[1][$key_action])){
             $action = end($arr_uri[1]);
         }
         
