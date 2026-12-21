@@ -7,7 +7,7 @@
 Обрезает пробелы и удаляет HTML/PHP-теги из значения.
 
 ```php
-protected function FilteringFields($filter, string $allowed = null) {
+protected function FilteringFields($filter, ?string $allowed = null) {
     $filter = trim((string) $filter);
     $filter = strip_tags($filter, $allowed);
     return $filter;
@@ -52,7 +52,7 @@ protected function FilterInputGet($filter, $allowed = null) {
 Читает параметр из `$_POST` через `filter_input()`, фильтрует его методом `FilteringFields()` и экранирует спецсимволы для защиты от XSS.
 
 ```php
-protected function FilterInputPost($filter, string $allowed = null) {
+protected function FilterInputPost($filter, ?string $allowed = null) {
     $filter = filter_input(INPUT_POST, $filter);
     $filter = $this->FilteringFields($filter, $allowed);
     $filter = htmlspecialchars($filter, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

@@ -21,7 +21,7 @@ class Controller extends View{
      * @param string|null $allowed Разрешённые теги для strip_tags (например, '<p><a>')
      * @return string Отфильтрованная строка
      */
-    protected function FilteringFields($filter, string $allowed = null) {
+    protected function FilteringFields($filter, ?string $allowed = null) {
         $filter = trim((string) $filter);
         $filter = strip_tags($filter, $allowed);
         return $filter;
@@ -48,7 +48,7 @@ class Controller extends View{
      * @param string|null $allowed Разрешённые теги для strip_tags (например, '<p><a>')
      * @return string Отфильтрованное и экранированное значение
      */
-    protected function FilterInputPost($filter, string $allowed = null) {
+    protected function FilterInputPost($filter, ?string $allowed = null) {
         $filter = filter_input(INPUT_POST, $filter);
         $filter = $this->FilteringFields($filter, $allowed);
         $filter = htmlspecialchars($filter, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');

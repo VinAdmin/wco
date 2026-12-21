@@ -9,11 +9,20 @@ use wco\db\Model\ModelSelect;
 use wco\db\DB;
 
 /**
- * Grid вспомогательная библиотека для PDO позволяющая вывести список записей из таблицы.
- * @author Olkhin Vitaliy <ovvitalik@gmail.com>
- * @version 0.0.3 beta
- * @property int $rows выводить количество строк из таблицы, по умолчанию 25 строк
- * @property string $uri Пока для контроллера
+ * Построитель HTML-таблиц на основе PDO: выборка, сортировка, фильтры и пагинация.
+ *
+ * Наследуется от {@see Table}, использует {@see ModelSelect} для запросов
+ * и {@see TableProperties} для настройки столбцов/фильтров.
+ * Порядок использования: setColumn() → FromTable() → Render().
+ *
+ * @package    WCO
+ * @subpackage Grid
+ * @author     Ольхин Виталий <volkhin@texnoblog.uz, ovvitalik@gmail.com>
+ * @link       http://texnoblog.uz/
+ * @copyright  (C) 2022 - 2026
+ * @property int         $rows Количество строк на странице (по умолчанию 25).
+ * @property int         $offset Смещение выборки.
+ * @property string|null $uri Адрес страницы для ссылок сортировки, пагинации и действий.
  */
 class Grid extends Table{
     public int $rows = 25;
@@ -122,7 +131,7 @@ class Grid extends Table{
      * @param array  $list Список
      * @return TableProperties
      */
-    public function setColumn(string $column, string $aliace=null, $width = false, array $list = []) {
+    public function setColumn(string $column, ?string $aliace = null, $width = false, array $list = []) {
         if(is_null($aliace)){
             $aliace = $column;
         }
