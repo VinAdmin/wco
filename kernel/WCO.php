@@ -264,4 +264,20 @@ class WCO
 
         return strip_tags((string)$value, $allowed_tags);
     }
+    
+    /**
+     * Корректного обрезания русского текста (UTF-8) используя функцию mb_substr()
+     * 
+     * @param string $text
+     * @param int $length
+     * @param string $suffix
+     * @return string
+     */
+    static function truncateText(string $text, int $length, string $suffix = '...'): string{
+        if (mb_strlen($text, 'UTF-8') <= $length) {
+            return $text;
+        }
+
+        return mb_substr($text, 0, $length, 'UTF-8') . $suffix;
+    }
 }

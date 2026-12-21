@@ -58,12 +58,14 @@ class Heder
         $head = $this->getTitle();
         $head .= "\t\t<link data-vue-meta=\"ssr\" href=\"$httpDomain\" rel=\"canonical\" data-vmid=\"canonical\">".PHP_EOL;
         if(isset(WCO::$config['site_name'])){
+            $head .= $this->metaProperty('og:site_name', WCO::$config['site_name']);
             $head .= $this->meta("application-name", WCO::$config['site_name']);
             $head .= $this->metaSsr('og:site_name', WCO::$config['site_name']);
         }
-        $head .= $this->metaSsr('og:title', $this->title, );
+        $head .= $this->metaProperty('og:title', $this->title);
+        $head .= $this->metaSsr('og:title', $this->title);
         if(!empty($this->description)){
-            $head .= $this->metaSsr('og:description', $this->description);
+            $head .= $this->metaSsr('og:description', WCO::truncateText($this->description, 122));
             $head .= $this->metaSsr('twitter:description', $this->description);
         }
         $head .= ($this->image != false) ? $this->metaProperty('og:image', $this->image) : '';
